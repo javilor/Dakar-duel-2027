@@ -1,0 +1,17 @@
+name: Dakar 2027 - Resultados nocturnos
+
+on:
+  schedule:
+    # 22:47 UTC = 23:47 CET (hora de Madrid en enero)
+    - cron: '47 22 9-23 1 *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: echo "Aquí se ejecuta scripts/update-results.mjs con el secreto FIREBASE_SERVICE_ACCOUNT"
